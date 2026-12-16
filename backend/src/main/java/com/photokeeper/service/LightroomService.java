@@ -1,7 +1,5 @@
 package com.photokeeper.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.photokeeper.config.AdobeConfig;
 import com.photokeeper.model.AlbumSummary;
 import jakarta.annotation.Nullable;
@@ -16,6 +14,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class LightroomService {
@@ -202,10 +202,12 @@ public class LightroomService {
         return body.contains("ResourceExistsError") || body.contains("already in album");
     }
 
+    @Nullable
     private String lrGet(String path, String accessToken) {
         return lrGetUrl(LR_API_BASE + path, accessToken);
     }
 
+    @Nullable
     private String lrGetUrl(String url, String accessToken) {
         return restClient.get()
                 .uri(url)
@@ -216,7 +218,7 @@ public class LightroomService {
     }
 
     // Adobe Lightroom API prefixes responses with "while(1){}" to prevent JSON hijacking
-    private Map<String, Object> parseJson(String raw) {
+    private Map<String, Object> parseJson(@Nullable String raw) {
         if (raw == null) {
             throw new LightroomApiException("Empty response from Lightroom API");
         }
