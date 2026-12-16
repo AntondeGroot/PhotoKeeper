@@ -1,7 +1,5 @@
 package com.photokeeper.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.photokeeper.config.AdobeConfig;
 import jakarta.annotation.Nullable;
 import java.time.Instant;
@@ -15,6 +13,8 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Throwaway (lightroom-write-back): all the write calls behind the detection lab's write-spike buttons.
@@ -223,6 +223,7 @@ public class LightroomWriteSpikeService {
                 .body(String.class);
     }
 
+    @Nullable
     private String lrGet(String path, String accessToken) {
         return restClient.get()
                 .uri(LR_API_BASE + path)
@@ -233,7 +234,7 @@ public class LightroomWriteSpikeService {
     }
 
     // Adobe Lightroom API prefixes responses with "while(1){}" to prevent JSON hijacking.
-    private Map<String, Object> parseJson(String raw) {
+    private Map<String, Object> parseJson(@Nullable String raw) {
         if (raw == null) {
             throw new LightroomApiException("Empty response from Lightroom API");
         }
