@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -20,8 +20,6 @@
         <java.version>25</java.version>
         <error-prone.version>2.54.0</error-prone.version>
         <nullaway.version>0.14.4</nullaway.version>
-        <log4j2.version>2.26.0</log4j2.version>
-        <tomcat.version>10.1.55</tomcat.version>
     </properties>
 
     <dependencies>
